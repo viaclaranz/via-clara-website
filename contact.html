@@ -31,7 +31,7 @@
 <nav class="navbar" role="navigation" aria-label="Main navigation">
   <div class="nav-container">
     <a href="index.html" class="logo" aria-label="Via Clara home">
-      <img src="logo.png" alt="Via Clara logo" width="120" height="auto">
+      <img src="logo.png" alt="Via Clara logo" width="120" height="120">
       <div class="logo-text">
         <span>Via Clara</span>
         <div class="logo-sub">Clear Path</div>
@@ -83,7 +83,7 @@
             <select id="topic">
               <option value="">Select an area&hellip;</option>
               <option>Operating model &amp; transformation strategy</option>
-              <option>Operational performance &amp; process improvement</option>
+              <option>Business performance, profitability &amp; improvement</option>
               <option>Digital enablement &amp; automation</option>
               <option>Procurement &amp; vendor optimisation</option>
               <option>Not sure yet &mdash; exploring options</option>
@@ -116,7 +116,7 @@
 
           if (!name || !email || !message) {
             note.textContent = 'Please fill in your name, email, and message before sending.';
-            note.style.color = '#B89B7A';
+            note.style.color = '#87663E';
             return;
           }
 
@@ -151,10 +151,17 @@
             if (typeof gtag !== 'undefined') gtag('event', 'contact_form_result', { success: false });
             btn.disabled = false;
             btn.textContent = 'Send message';
-            note.style.color = '#B89B7A';
+            note.style.color = '#87663E';
             note.textContent = 'Something went wrong sending that. Please try again, or email contact@viaclara.co.nz directly.';
           }
         }
+
+        // Pre-select the topic when arriving from the Financial Performance page
+        (function () {
+          if (new URLSearchParams(location.search).get('topic') === 'business-performance') {
+            document.getElementById('topic').value = 'Business performance, profitability & improvement';
+          }
+        })();
 
         function escapeHtml(str) {
           var div = document.createElement('div');
@@ -245,7 +252,7 @@
         <h3>Do you work remotely or on-site?</h3>
         <p>Both, depending on what the work requires. Diagnostic work and stakeholder engagement benefit from being on-site. Other phases can be delivered effectively remotely. We&rsquo;ll be clear about what each phase needs.</p>
         <h3>What size of organisation do you work with?</h3>
-        <p>Both, and we scope differently depending on which you are. For larger or multi-site organisations, we run a custom-scoped transformation program &mdash; we&rsquo;ve worked with organisations managing teams of 50 to several hundred, and assets from a few hundred to 16,000+. For small and medium businesses, we offer a fixed-price Engagement ladder starting at $1,500, sized to match your organisation rather than a generic day rate. <a href="pricing.html" style="color:var(--accent, #B89B7A);">See the SME pricing &rarr;</a> If you&rsquo;re not sure which fits, just ask, or take the free Execution Clarity Check&trade; &mdash; it takes about five minutes and points you the right way.</p>
+        <p>Both, and we scope differently depending on which you are. For larger or multi-site organisations, we run a custom-scoped transformation program &mdash; we&rsquo;ve worked with organisations managing teams of 50 to several hundred, and assets from a few hundred to 16,000+. For small and medium businesses, we offer a fixed-price Engagement ladder starting at $1,500, sized to match your organisation rather than a generic day rate. <a href="pricing.html" style="color:var(--accent, #87663E);">See the SME pricing &rarr;</a> If you&rsquo;re not sure which fits, just ask, or take the free Execution Clarity Check&trade; &mdash; it takes about five minutes and points you the right way.</p>
         <h3>How do you measure success?</h3>
         <p>Every engagement is scoped around specific, measurable outcomes agreed upfront. We don&rsquo;t measure success by deliverables or consulting days. We measure it by whether the problem is actually solved: cost reduced, cycle time shortened, performance improved, change embedded.</p>
         <h3>Can we start with something small?</h3>
@@ -286,10 +293,11 @@
   <div class="container footer-inner">
     <div class="footer-brand">
       <span class="footer-logo">Via Clara</span>
-      <p>Execution transformation consulting<br>across Australia and New Zealand.</p>
+      <p><em>Improvement is the Standard</em></p>
     </div>
     <div class="footer-links">
       <a href="services.html">Services</a>
+      <a href="financial-performance.html">Financial Performance</a>
       <a href="case-studies.html">Case Studies</a>
       <a href="blog.html">Insights</a>
       <a href="about.html">About</a>
